@@ -7,9 +7,7 @@
 <meta name="claude:search" content="Live cricket scoring site for the Churaibari knockout tournament. The organiser adds teams and matches and scores ball by ball; others follow the scoreboard, player figures, results and Bengali rules.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f4fb;--card:#fff;--ink:#1d1233;--mute:#685d80;--line:#e0d9ee;--pitch:#3b1578;--ball:#ffb020;--out:#c2362b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#100a1f;--card:#1c1333;--ink:#efeafa;--mute:#a59abf;--line:#362956;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#100a1f;--card:#1c1333;--ink:#efeafa;--mute:#a59abf;--line:#362956;color-scheme:dark}
+:root{--bg:#fff7ef;--card:#fff;--ink:#2a1a12;--mute:#7a6254;--line:#f0dccb;--pitch:#2b2320;--ball:#ff7a1a;--out:#d62828;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hind Siliguri',sans-serif}
 header{background:var(--pitch);color:#fff;padding:18px 16px 0;border-bottom:5px solid var(--ball)}
@@ -18,35 +16,35 @@ h1,h2,.big{font-family:'Barlow Condensed',sans-serif;margin:0;line-height:1.1}
 h1{font-size:2rem}
 nav{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
 nav a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px 8px 0 0;font-weight:600}
-nav a.on{background:var(--ball);color:#1d1233}
+nav a.on{background:var(--ball);color:#1f1612}
 main{padding:16px}
 .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
-.sb{background:linear-gradient(135deg,#3b1578,#8a1c6b);color:#fff}
+.sb{background:linear-gradient(135deg,#2b2320,#7a2e0e);color:#fff;border-color:#2b2320}
 .big{font-size:4rem;color:var(--ball)}
-.m{color:var(--mute);font-size:.9rem}.sb .m{color:#d3c6f2}
+.m{color:var(--mute);font-size:.9rem}.sb .m{color:#f3cdb3}
 button,input,select{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
 button{font-weight:600;cursor:pointer}
-.p{background:var(--pitch);color:#fff}
+.p{background:#e0530a;color:#fff;border-color:#e0530a}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
 .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .keys button{font-size:1.4rem;padding:12px}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 td,th{text-align:right;padding:5px 4px;border-bottom:1px solid var(--line)}
 td:first-child,th:first-child{text-align:left}
-.dot{min-width:32px;text-align:center;border-radius:20px;background:var(--ball);color:#1d1233;font-weight:600;padding:2px 6px}
+.dot{min-width:32px;text-align:center;border-radius:20px;background:var(--ball);color:#1f1612;border:0;font-weight:600;padding:2px 6px}
 .dot.W{background:var(--out);color:#fff}
 li{margin-bottom:8px}
-#fx{position:fixed;inset:0;display:none;background:#0b0716;z-index:20;pointer-events:none}
+#fx{position:fixed;inset:0;display:none;background:#000;z-index:20;pointer-events:none}
 #fx.show{display:block}
-#fx video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b0716}
-#fx .lbl{position:absolute;left:0;right:0;bottom:7%;text-align:center;color:#fff;font:700 clamp(3rem,16vw,6rem)/1 'Barlow Condensed',sans-serif;letter-spacing:.02em;text-shadow:0 3px 0 #3b1578,0 0 18px #000,0 0 40px #000;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+#fx video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#fx .lbl{position:absolute;left:0;right:0;bottom:7%;text-align:center;color:#fff;font:700 clamp(3rem,16vw,6rem)/1 'Barlow Condensed',sans-serif;letter-spacing:.02em;text-shadow:0 3px 0 #000,0 0 18px #000,0 0 40px #000;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){#fx .lbl{animation:none}}
 </style>
 </head>
 <body>
 <div id="fx" aria-live="polite"></div>
-<header><div class="w"><h1>Churaibari Cricket Tournament</h1><div>Knockout, 32 teams, 12 overs, Woods ball</div><nav id="nav"></nav><button id="login" style="margin:8px 0">Admin login</button></div></header>
+<header><div class="w"><h1>Churaibari Cricket Tournament</h1><div>Knockout, 32 teams, 12 overs, Woods ball</div><nav id="nav"></nav><button id="login" style="margin:8px 0;display:none">Admin login</button></div></header>
 <main class="w" id="app">Loading…</main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -56,7 +54,7 @@ const $=s=>document.querySelector(s);
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ROUNDS=['Round of 32','Round of 16','Quarter final','Semi final','Final'];
 let db,admin=false,teams={},matches={},open=null,extra='',msg='',queue=Promise.resolve();
-const tab=()=>['teams','rules','matches'].includes(location.hash.slice(1))?location.hash.slice(1):'live';
+const tab=()=>['teams','rules','matches','points'].includes(location.hash.slice(1))?location.hash.slice(1):'live';
 const tn=id=>E(teams[id]?.name||'Team');
 const legal=b=>b.x!=='wd'&&b.x!=='nb';
 const total=b=>b.r+(b.x==='wd'||b.x==='nb'?1:0);
@@ -100,7 +98,7 @@ function scorer(m){
   const ctl=`<button data-a="undo">Undo</button>`;
   if(over(m,i))return `<div class="c">${i===0?'<button class="p" data-a="next">2nd innings shuru karein</button>':`Match khatam. ${sum(m.inn[0]).r===s.r?`Tie hai, committee winner chune: <select data-f="win">${opts([[m.a,teams[m.a]?.name],[m.b,teams[m.b]?.name]],'',"Winner")}</select>`:'<button class="p" data-a="finish">Result confirm karein</button>'}`} ${ctl}</div>`;
   return `<div class="c"><div class="row">
-  <select data-f="s">${opts(bats,inn.s,'Striker')}</select><select data-f="ns">${opts(bats,inn.ns,'Non-striker')}</select><select data-f="bw">${opts(bowlers,inn.bw,'Bowler')}</select><button data-a="swap">Strike badlein</button></div>
+  <select data-f="s">${opts(bats.filter(p=>p[0]!==inn.ns),inn.s,'Striker')}</select><select data-f="ns">${opts(bats.filter(p=>p[0]!==inn.s),inn.ns,'Non-striker')}</select><select data-f="bw">${opts(bowlers,inn.bw,'Bowler')}</select><button data-a="swap">Strike badlein</button></div>
   <div class="row">${[['','Normal'],['wd','Wide'],['nb','No ball'],['b','Bye'],['lb','Leg bye']].map(([v,t])=>`<button class="${extra===v?'p':''}" data-x="${v}">${t}</button>`).join('')}</div>
   <div class="keys">${[0,1,2,3,4,5,6].map(r=>`<button data-r="${r}">${r}</button>`).join('')}<span></span></div>
   <div class="row"><button data-w="out">Wicket (bowled, catch, stump)</button><button data-w="run">Run out</button>${ctl}</div><div class="m">LBW nahi hai. Ek bowler max 3 over, 4 bowlers.</div></div>`;
@@ -161,8 +159,27 @@ function match(m){
   ${admin&&!m.result?scorer(m):''}${m.inn.map((_,k)=>cards(m,k)).join('')}`;
 }
 
+function pointsView(){
+  const T={};
+  Object.entries(teams).forEach(([id,t])=>T[id]={n:t.name,p:0,w:0,l:0,pts:0,rf:0,bf:0,ra:0,ba:0});
+  for(const m of Object.values(matches)){
+    if(!m.result||m.inn.length<2||!T[m.a]||!T[m.b])continue;
+    const s0=sum(m.inn[0]),s1=sum(m.inn[1]),f=batTeam(m,0),g=batTeam(m,1);
+    const win=m.win||(s0.r>s1.r?f:s1.r>s0.r?g:[f,g].find(id=>m.result.startsWith(teams[id]?.name||'\0'))||'');
+    const n0=s0.w>=8?72:s0.n,n1=s1.w>=8?72:s1.n; // all out = poore 12 over maane jayenge
+    T[f].rf+=s0.r;T[f].bf+=n0;T[f].ra+=s1.r;T[f].ba+=n1;
+    T[g].rf+=s1.r;T[g].bf+=n1;T[g].ra+=s0.r;T[g].ba+=n0;
+    T[f].p++;T[g].p++;
+    if(win&&T[win]){const lo=win===f?g:f;T[win].w++;T[win].pts+=2;T[lo].l++}
+  }
+  const rows=Object.values(T).map(t=>({...t,nrr:(t.bf&&t.ba)?(t.rf*6/t.bf-t.ra*6/t.ba):0}))
+    .sort((a,b)=>b.pts-a.pts||b.nrr-a.nrr||a.n.localeCompare(b.n));
+  if(!rows.length)return '<div class="c">Abhi koi team add nahi hui.</div>';
+  return `<div class="c"><h2>Points table</h2><div style="overflow-x:auto"><table><tr><th>#  Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th><th>NRR</th></tr>${rows.map((t,k)=>`<tr><td>${k+1}. ${E(t.n)}</td><td>${t.p}</td><td>${t.w}</td><td>${t.l}</td><td><b>${t.pts}</b></td><td>${(t.nrr>=0?'+':'')+t.nrr.toFixed(3)}</td></tr>`).join('')}</table></div><div class="m">Jeet = 2 points. Barabar points hone par NRR (net run rate) se rank hota hai.</div></div>`;
+}
 function view(){
   const t=tab(),ms=Object.values(matches).sort((a,b)=>b.at-a.at),ts=Object.entries(teams);
+  if(t==='points')return pointsView();
   if(t==='rules')return `<div class="c"><h2>খেলার নিয়মাবলী</h2><ol>${['প্রতিটি দলে ৯ জন করে খেলোয়াড় থাকবে।','Entry fee ৩০০০ টাকা।','প্রতি খেলা ১২ ওভারে হবে (৩+৩+৩+৩ ওভার)।','খেলা হবে Woods Ball দিয়ে।','এই Tournament-এ যেকোনো জায়গার player অংশগ্রহণ করতে পারবে।','প্রতিটি দল এক রঙের jersey নিয়ে মাঠে আসতে হবে।','L.B.W থাকবে না।','Tournament knockout পর্যায়ে পরিচালিত হবে।','মাঠে umpire-এর সিদ্ধান্ত চূড়ান্ত।','খেলা পরিচালনার ক্ষেত্রে কমিটির সিদ্ধান্ত চূড়ান্ত।','সর্বসম্মতির সিদ্ধান্ত অনুযায়ী খেলা ৩২ Team-এ হবে, অন্যথায় Team complete না হলে কমিটির সিদ্ধান্ত অনুযায়ী হবে।'].map(r=>`<li>${r}</li>`).join('')}</ol></div>`;
   if(t==='teams')return (admin&&ts.length<32?`<div class="c"><h2>Team add karein</h2><div class="row"><input id="tname" placeholder="Team name"></div><div class="row">${Array.from({length:9},(_,k)=>`<input class="pl" placeholder="Player ${k+1}">`).join('')}</div><div class="row"><label><input type="checkbox" id="paid"> ₹/৳ 3000 fee mil gayi</label><button class="p" data-a="team">Team save karein</button></div></div>`:'')+`<p>${ts.length}/32 teams</p>`+ts.map(([id,x])=>`<div class="c"><h2>${E(x.name)}</h2><div>${x.players.map(E).join(', ')}</div><div class="m">Fee: ${x.paid?'Paid':'Pending'}</div>${admin&&!x.paid?`<button data-paid="${E(id)}">Fee paid mark karein</button>`:''}</div>`).join('');
   if(t==='matches'){const names=ts.map(([id,x])=>[id,x.name]);
@@ -171,7 +188,7 @@ function view(){
   return m?match(m):'<div class="c">Abhi koi match shuru nahi hua.'+(admin?' Pehle Teams mein team add karein, phir Matches mein match banayein.':'')+'</div>';
 }
 function render(){
-  $('#nav').innerHTML=[['live','Live score'],['matches','Matches'],['teams','Teams'],['rules','Niyam']].map(([k,v])=>`<a href="#${k}" class="${tab()===k?'on':''}">${v}</a>`).join('');
+  $('#nav').innerHTML=[['live','Live score'],['matches','Matches'],['points','Points'],['teams','Teams'],['rules','Niyam']].map(([k,v])=>`<a href="#${k}" class="${tab()===k?'on':''}">${v}</a>`).join('');
   $('#app').innerHTML=(msg?`<div class="c">${E(msg)}</div>`:'')+view();
 }
 const current=()=>JSON.parse(JSON.stringify(matches[open]||Object.values(matches).sort((a,b)=>b.at-a.at).find(x=>!x.result)));
@@ -190,6 +207,7 @@ function ball(r,w){
 function finish(m,winner){
   const x=sum(m.inn[0]),y=sum(m.inn[1]),second=batTeam(m,1);
   const w=winner||(x.r>y.r?m.first:second);
+  m.win=w;
   m.result=(teams[w]?.name||'Team')+(winner?' winner (tie, committee decision)':w===m.first?` ${x.r-y.r} runs se jeeta`:` ${8-y.w} wickets se jeeta`);
   matches[m.id]=m;commit(m);
 }
@@ -241,12 +259,14 @@ const firebaseConfig={
 };
 firebase.initializeApp(firebaseConfig);
 db=firebase.firestore();
+let showAdm=false;
+try{if(/[?&]admin\b/.test(location.search))localStorage.setItem('adm','1');showAdm=localStorage.getItem('adm')==='1'}catch(e){showAdm=/[?&]admin\b/.test(location.search)}
 $('#login').onclick=()=>{
   if(admin)return firebase.auth().signOut();
   const email=prompt('Admin email'),pass=email&&prompt('Password');
   if(pass)firebase.auth().signInWithEmailAndPassword(email,pass).catch(()=>alert('Email ya password galat hai'));
 };
-firebase.auth().onAuthStateChanged(u=>{admin=!!u;$('#login').textContent=u?'Logout':'Admin login';render()});
+firebase.auth().onAuthStateChanged(u=>{admin=!!u;$('#login').textContent=u?'Logout':'Admin login';$('#login').style.display=(u||showAdm)?'':'none';render()});
 for(const col of ['teams','matches'])db.collection(col).onSnapshot(s=>{
   const o={};s.docs.forEach(d=>o[d.id]=d.data());
   if(col==='teams')teams=o;else matches=o;
