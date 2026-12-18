@@ -87,7 +87,6 @@ const $=s=>document.querySelector(s);
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ROUNDS=['Round of 32','Round of 16','Quarter final','Semi final','Final'];
 const VIEW=/[?&](view|v)(=|&|$)/.test(location.search),VLINK=location.href.split(/[?#]/)[0]+'?view=1';
-let voice=false;
 let db,admin=false,teams={},matches={},open=null,extra='',msg='',queue=Promise.resolve();
 const tab=()=>['teams','rules','matches','points'].includes(location.hash.slice(1))?location.hash.slice(1):'live';
 const tn=id=>E(teams[id]?.name||'Team');
@@ -174,7 +173,6 @@ function celebrate(key,balls){
   const old=seen[key];seen[key]=balls.length;
   if(balls.length!==old+1)return;
   const b=balls.at(-1),list=[];
-  if(voice)speak(vtext(b,balls.length-1));
   if(b.x==='nb')list.push(['nb','NO BALL']);
   if(b.x==='wd')list.push(['wd','WIDE']);
   if(b.x==='b'&&b.r)list.push(['bye','BYE']);
@@ -186,26 +184,6 @@ function celebrate(key,balls){
   if(list.length&&!admin)play(list); // animation sirf viewers ko, scorer (admin) ko nahi
 }
 
-let vc=null;
-function pickVoice(){const v=speechSynthesis.getVoices(),hi=v.filter(x=>/^hi/i.test(x.lang)),by=re=>hi.find(x=>re.test(x.name));vc=by(/neural|online|natural|swara|madhur/i)||by(/google|lekha/i)||hi[0]||v.find(x=>/^en-IN/i.test(x.lang))||null}
-try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}catch(e){}
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(!vc)pickVoice();if(vc){u.voice=vc;u.lang=vc.lang}else u.lang='hi-IN';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
-// bolne ke liye Devanagari Hindi (Roman Hinglish ko voice angrezi jaisa padhti hai)
-function vtext(b,k){
-  const t=total(b),s=b.s,w=b.bw,r=b.r,P=a=>a[k%a.length];
-  if(b.w==='run')return `रन आउट! ${s} क्रीज़ तक नहीं पहुँच पाए। विकेट गिर गया!`;
-  if(b.w)return P([`आउट! ${w} की शानदार गेंद, ${s} पवेलियन लौट गए।`,`विकेट! ${w} ने ${s} को पवेलियन भेज दिया, बड़ा झटका!`,`${s} आउट! ${w} ने पार्टनरशिप तोड़ दी।`]);
-  if(b.x==='wd')return `वाइड! ${w} की लाइन बिगड़ी, ${t} अतिरिक्त रन।`;
-  if(b.x==='nb')return `नो बॉल! ${w} ने लाइन पार की${r?`, ${s} ने ${r} रन भी ले लिए`:', एक अतिरिक्त रन'}।`;
-  if(b.x==='b'||b.x==='lb')return r?`${b.x==='b'?'बाई':'लेग बाई'}! ${r} रन अतिरिक्त।`:`गेंद निकल गई, कोई रन नहीं।`;
-  if(r===0)return P([`डॉट बॉल। ${w} की कसी हुई लाइन, ${s} कुछ नहीं कर पाए।`,`${s} ने देखकर छोड़ दी, कोई रन नहीं।`,`दबाव बढ़ रहा है, ${w} की एक और डॉट बॉल।`]);
-  if(r===1)return P([`${s} ने सिंगल चुराया।`,`हल्का सा पुश और एक रन।`,`${s} ने गैप ढूँढा, एक रन।`]);
-  if(r===2)return P([`${s} ने अच्छी रनिंग की, दो रन।`,`गैप में खेला, दो रन मिल गए।`]);
-  if(r===3)return `तीन रन! फ़ील्डर ने पीछा किया, ${s} ने पूरी मेहनत की।`;
-  if(r===4)return P([`चौका! ${s} का ज़ोरदार शॉट, गेंद सीधी बाउंड्री के पार!`,`चौका! ${w} की गेंद ${s} ने सीमा रेखा तक पहुँचा दी।`,`क्या टाइमिंग! ${s} ने चार रन बटोरे।`]);
-  if(r===6)return P([`छक्का! ${s} ने गेंद को स्टेडियम के बाहर भेज दिया!`,`छक्का! ${w} की गेंद ${s} ने हवा में उड़ा दी!`,`गगनचुंबी शॉट! ${s} से एक और छक्का।`]);
-  return `${s} ने ${r} रन लिए।`;
-}
 // har ball se commentary apne-aap banti hai (koi extra data save nahi hota)
 function cmItems(balls){
   const out=[];let n=0,ro=0,wo=0,R=0,W=0;
@@ -232,7 +210,7 @@ function cmItems(balls){
 }
 function commentary(m){
   const items=cmItems(m.inn.at(-1).balls);
-  const head=`<div class="row" style="justify-content:space-between;margin-top:0"><h2>🎙 Live commentary</h2><button data-v="1" class="${voice?'p':''}">${voice?'🔊 Awaaz ON':'🔈 Awaaz'}</button></div>`;
+  const head=`<div class="row" style="justify-content:space-between;margin-top:0"><h2>🎙 Live commentary</h2></div>`;
   if(!items.length)return `<div class="c">${head}<div class="m">Pehli gend ka intezaar hai...</div></div>`;
   return `<div class="c">${head}<div class="cmf">${items.slice(-40).reverse().map(x=>`<div class="cm${x.sum?' sm':''}"><span class="ov">${x.lab}</span>${x.sum?'':`<span class="dot ${x.cls}">${E(x.chip)}</span>`}<p>${E(x.t)}</p></div>`).join('')}</div></div>`;
 }
@@ -301,7 +279,6 @@ function finish(m,winner){
 $('#app').addEventListener('click',e=>{
   const d=e.target.closest('button')?.dataset;if(!d)return;
   if(d.open){open=d.open;location.hash='live';return render()}
-  if(d.v){voice=!voice;if(voice)speak('कमेंट्री शुरू');else{try{speechSynthesis.cancel()}catch(e){}}return render()}
   if(!admin)return;
   if('x'in d){extra=d.x;return render()}
   if(d.r)return ball(+d.r,'');
